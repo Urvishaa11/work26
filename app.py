@@ -23,7 +23,14 @@ except ImportError:
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / 'data'
 DATA_FILE = DATA_DIR / 'work24_data.json'
-DB_FILE = DATA_DIR / 'work24.db'
+
+db_env = os.environ.get('DB_PATH')
+if db_env:
+    DB_FILE = Path(db_env)
+    DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+else:
+    DB_FILE = DATA_DIR / 'work24.db'
+
 SCHEMA_VERSION = 3
 
 def get_db():
