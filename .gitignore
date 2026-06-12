@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Data
+data/work24_data.json
+*.db
+*.sqlite3
+
+# IDEs
+.vscode/
+.idea/
+.gemini/
